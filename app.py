@@ -6,8 +6,24 @@ import sqlite3
 from datetime import datetime
 import os
 
-MODEL_PATH = "modelo/modelo_mobilenet.h5"
-DB_PATH = "banco/diagnostico_agricola.db"
+st.set_page_config(
+    page_title="AgroVision AI",
+    page_icon="🌱",
+    layout="centered"
+)
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+MODEL_PATH = os.path.join(
+    BASE_DIR,
+    "modelo",
+    "modelo_mobilenet.h5"
+)
+
+DB_DIR = os.path.join(BASE_DIR, "banco")
+DB_PATH = os.path.join(DB_DIR, "diagnostico_agricola.db")
+
+os.makedirs(DB_DIR, exist_ok=True)
 
 col1, col2, col3 = st.columns([1,2,1])
 
@@ -36,54 +52,54 @@ classes = [
 
 recomendacoes = {
 "Ácaros":"""
-O que isso causa: Os ácaros provocam manchas amareladas, aspecto ressecado e reduzem a capacidade fotossintética da planta.
+O que isso causa: Os ácaros alimentam-se da seiva das folhas, provocando manchas amareladas, aspecto ressecado e redução da capacidade fotossintética da planta. Em infestações mais severas, podem comprometer o desenvolvimento e a produtividade da cultura.
 
 O que fazer agora:
-    - Aumentar a umidade do ambiente quando possível.
-    - Lavar as folhas para reduzir a população inicial.
-    - Remover folhas severamente atacadas.
+    - Aumentar a umidade do ambiente, quando possível.
+    - Lavar as folhas para reduzir a população inicial de ácaros.
+    - Remover folhas severamente atacadas para evitar a disseminação da infestação.
 
 Manejo preventivo:
-    - Evitar estresse hídrico da planta.
-    - Reduzir poeira no ambiente.
-    - Manter irrigação adequada.
+    - Evitar o estresse hídrico da planta.
+    - Reduzir o acúmulo de poeira no ambiente de cultivo.
+    - Manter irrigação e manejo nutricional adequados.
+    - Monitorar periodicamente a lavoura para identificar novos focos de infestação.
 
-Atenção: Se os sintomas persistirem, recomenda-se buscar orientação técnica.
+Atenção: Caso os sintomas persistam ou a infestação aumente, recomenda-se a avaliação técnica para definição das medidas de controle mais adequadas.
 """,
 
 "Estresse hídrico":"""
-O que isso causa: Falta ou excesso de água pode causar murcha, amarelecimento e redução do crescimento da planta.
+O que isso causa: O estresse hídrico ocorre quando a planta recebe água em quantidade insuficiente ou excessiva, podendo causar amarelecimento das folhas, redução do crescimento, ficar murcha e diminuir a produtividade.
 
 O que fazer agora:
-    - Verificar a umidade do solo antes de irrigar.
-    - Ajustar a frequência e o volume de irrigação.
-    - Evitar irrigar nos horários mais quentes do dia.
+    - Verificar a umidade do solo antes de realizar a irrigação.
+    - Ajustar a frequência e o volume de água conforme a necessidade da cultura.
+    - Evitar irrigar nos horários de maior temperatura para reduzir perdas por evaporação.
+    - Observar se há sinais de encharcamento ou deficiência de drenagem.
 
-Boas práticas:
-    - Utilizar cobertura vegetal (palhada).
-    - Melhorar a retenção de água no solo.
-    - Evitar compactação do solo.
+Manejo preventivo:
+    - Utilizar cobertura vegetal (palhada) para conservar a umidade do solo.
+    - Melhorar a capacidade de retenção de água por meio de práticas adequadas de manejo do solo.
+    - Evitar a compactação do solo, favorecendo a infiltração e o desenvolvimento das raízes.
+    - Monitorar periodicamente as condições de umidade do solo e da cultura.
 
 Observação: Pequenos ajustes no manejo da água podem recuperar a planta rapidamente.
 """,
 
 "Formiga cortadeira":"""
-Situação identificada: As formigas cortadeiras (gêneros Atta spp. - saúvas, e Acromyrmex spp. - quenquéns) cortam folhas, brotos, flores e partes tenras das plantas para cultivar um fungo dentro do ninho. Isso causa desfolha rápida, enfraquecimento da planta, redução da fotossíntese e, em mudas jovens ou plantas pequenas, pode levar à morte.
+O que isso causa: As formigas cortadeiras (gêneros Atta spp. e Acromyrmex spp.) cortam folhas, brotos e outras partes das plantas para cultivar fungos em seus ninhos. Esse comportamento provoca desfolha, redução da fotossíntese, enfraquecimento da planta e diminuição do crescimento, podendo causar prejuízos significativos em mudas e plantas jovens.
 
-O que isso causa: Perda de área foliar, redução do crescimento, maior suscetibilidade a outras pragas e doenças, prejuízo em lavouras novas, pomares, hortas e reflorestamentos.
+O que fazer agora:
+    - Inspecionar a área e localizar formigueiros ativos.
+    - Proteger mudas e plantas jovens com barreiras físicas, quando necessário.
+    - Remover folhas e restos vegetais próximos às plantas atacadas.
+    - Manter a área limpa, evitando o acúmulo de material vegetal fresco.
 
-O que fazer agora (ações imediatas):
-    - Inspecionar a área ao redor das plantas atacadas e localizar os formigueiros ativos (procure trilhas de formigas e montes de terra solta).
-    - Proteger plantas jovens com barreiras físicas: cones invertidos de plástico ou lata no tronco (pinte ou passe graxa/vaselina na borda interna para impedir subida).
-    - Remover manualmente folhas cortadas e restos próximos ao ninho para reduzir o material disponível.
-    - Evitar deixar restos vegetais acumulados perto das plantas.
-
-Manejo de baixo risco e preventivo:
-    - Incentivar inimigos naturais: aves (como pica-paus, joão-de-barro), tamanduás, tatus e lagartos que comem formigas.
-    - Plantar espécies repelentes ao redor da lavoura: batata-doce, gergelim, rim-de-boi, capim-limão, hortelã, citronela ou eucalipto (em bordadura).
-    - Melhorar o solo com matéria orgânica (composto, cobertura morta) para aumentar a biodiversidade e reduzir atratividade.
-    - Manter a área limpa de restos de poda e capina, evitando acúmulo de material vegetal fresco.
-    - Em pequenas áreas: usar armadilhas com iscas naturais (ex: folhas de laranja ou extratos de plantas como nim misturado com óleo) para desviar o forrageamento.
+Manejo preventivo:
+    - Monitorar regularmente a presença de trilhas e novos formigueiros.
+    - Incentivar a presença de inimigos naturais, como aves, tamanduás e lagartos.
+    - Utilizar cobertura vegetal e manter o solo em boas condições de manejo.
+    - Adotar práticas de Manejo Integrado de Pragas (MIP) para reduzir a ocorrência de infestações.
 
 Atenção: Em infestações grandes ou em lavouras comerciais, o monitoramento constante é essencial. Caso o ataque persista ou cause perdas significativas, recomenda-se buscar orientação técnica local (Embrapa, Emater, extensionistas rurais ou cooperativa agrícola) para avaliar manejo integrado. Evite uso indiscriminado de formicidas químicos para preservar inimigos naturais e saúde do solo.
 
@@ -91,54 +107,59 @@ Observação: O manejo integrado e preventivo é a melhor estratégia a longo pr
 """,
 
 "Lagartas":"""
-O que isso causa: As lagartas se alimentam das folhas, reduzindo a área fotossintética e prejudicando o desenvolvimento da planta.
+O que isso causa: As lagartas alimentam-se das folhas, brotos e outras partes das plantas, reduzindo a área fotossintética, comprometendo o desenvolvimento da cultura e podendo causar perdas na produtividade quando presentes em altas populações.
 
 O que fazer agora:
-    - Inspecionar as plantas no início da manhã ou final da tarde.
-    - Retirar lagartas manualmente sempre que possível.
-    - Remover folhas muito danificadas.
+    - Inspecionar as plantas regularmente, principalmente no início da manhã ou no final da tarde.
+    - Realizar a remoção manual das lagartas, quando a infestação for pequena.
+    - Remover folhas severamente danificadas, quando necessário.
+    - Monitorar a evolução da infestação para avaliar a necessidade de novas medidas de manejo.
 
-Boas práticas de manejo:
-    - Manter a área limpa, sem restos de cultura.
-    - Utilizar barreiras físicas simples.
-    - Realizar monitoramento frequente da lavoura.
+Manejo preventivo:
+    - Manter a área limpa, eliminando restos culturais que possam favorecer a permanência da praga.
+    - Realizar monitoramento periódico da lavoura.
+    - Incentivar a presença de inimigos naturais, como aves e insetos predadores.
+    - Adotar práticas de Manejo Integrado de Pragas (MIP), reduzindo o risco de novas infestações.
 
-Atenção: Em casos de infestação intensa, buscar apoio técnico especializado.
+Atenção: Caso a infestação seja intensa ou os danos persistam, recomenda-se buscar orientação de um técnico para definir a estratégia de controle mais adequada.
 """,
 
 "Planta saudável": """
 Situação identificada:
-A planta apresenta bom desenvolvimento, coloração adequada e ausência de sinais visíveis de pragas, doenças ou estresse hídrico.
+A planta apresenta bom desenvolvimento, coloração adequada e não foram identificados sinais visíveis de pragas, doenças ou estresse hídrico durante a análise da imagem.
 
 O que fazer agora:
-- Manter o manejo atual da cultura.
-- Realizar inspeções visuais semanais.
-- Remover folhas secas ou danificadas.
-- Manter irrigação e adubação equilibradas.
+    - Manter as práticas atuais de manejo da cultura.
+    - Realizar inspeções periódicas para identificar precocemente possíveis alterações.
+    - Remover folhas secas, danificadas ou com sinais de deterioração.
+    - Manter irrigação, adubação e demais tratos culturais de forma equilibrada.
 
-Boas práticas preventivas:
-- Rotação de culturas.
-- Uso de cobertura vegetal no solo.
-- Manutenção da limpeza da área.
+Manejo preventivo:
+    - Realizar monitoramento frequente da lavoura.
+    - Adotar rotação de culturas, quando aplicável.
+    - Utilizar cobertura vegetal para conservação da umidade e proteção do solo.
+    - Manter a área limpa e livre de restos vegetais que possam favorecer o surgimento de pragas e doenças.
 
 Observação:
-O monitoramento contínuo ajuda a prevenir problemas futuros.
+A ausência de sintomas visíveis não elimina a necessidade de monitoramento contínuo. A adoção de boas práticas agrícolas contribui para manter a sanidade da cultura e prevenir o aparecimento de problemas futuros.
 """,
 
 "Pulgões": """
-O que isso causa: Os pulgões sugam a seiva da planta, enfraquecendo seu crescimento e podendo causar deformação das folhas.
+O que isso causa: Os pulgões alimentam-se da seiva das plantas, provocando enfraquecimento do desenvolvimento, deformação e enrolamento das folhas, além de favorecerem o surgimento de fumagina devido à excreção de substâncias açucaradas. Em alguns casos, também podem atuar como vetores de doenças causadas por vírus.
 
-O que fazer agora (ações imediatas):
-    - Lavar as folhas com água para remover os insetos.
-    - Remover manualmente folhas muito infestadas.
-    - Evitar excesso de adubação nitrogenada.
+O que fazer agora:
+    - Inspecionar a planta para identificar a extensão da infestação.
+    - Lavar as folhas com água para reduzir a população inicial de pulgões.
+    - Remover folhas severamente infestadas, quando necessário.
+    - Evitar o excesso de adubação nitrogenada, que favorece a multiplicação da praga.
 
-Manejo de baixo risco:
-    - Utilizar soluções caseiras de sabão neutro diluído em água.
-    - Aplicar óleo vegetal diluído para dificultar a fixação dos insetos.
-    - Incentivar inimigos naturais, como joaninhas.
+Manejo preventivo:
+    - Incentivar a presença de inimigos naturais, como joaninhas, crisopídeos e sirfídeos.
+    - Manter o monitoramento frequente da lavoura para detectar novos focos.
+    - Utilizar soluções de baixo impacto ambiental, quando recomendadas por um profissional habilitado.
+    - Adotar práticas de Manejo Integrado de Pragas (MIP) para reduzir a ocorrência de infestações.
 
-Atenção: Caso a infestação aumente rapidamente, recomenda-se buscar orientação técnica local (extensão rural ou cooperativa).
+Atenção: Caso a infestação aumente ou os danos comprometam o desenvolvimento da cultura, recomenda-se procurar orientação de um técnico para definir a estratégia de controle mais adequada.
 """}
 
 conn = sqlite3.connect(DB_PATH, check_same_thread=False)
@@ -203,7 +224,7 @@ if uploaded_file is not None:
 
                 st.subheader("Recomendações")
                 st.markdown(recomendacao)
-            # SALVAR NO BANCO
+           
             cursor.execute("""
             INSERT INTO diagnosticos (nome_imagem, praga, confianca, recomendacao, data_analise)
             VALUES (?, ?, ?, ?, ?)
